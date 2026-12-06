@@ -1,0 +1,71 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Do not include recordings, participant answers, API keys or public tokens.** For vulnerabilities, use [private reporting](../SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Cue version
+      description: Footer in Settings, or the image tag.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: Deployment
+      options:
+        - Docker Compose
+        - Docker run
+        - Bare Node / npm start
+        - Local development (npm run dev)
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      description: Especially important for recording or participant-flow bugs.
+      placeholder: Chrome 126 on macOS 14
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Create a study…
+        2. Publish and open the link…
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (optional)
+      description: `docker compose logs cue` with secrets removed.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmations
+      options:
+        - label: I removed participant data, tokens and secrets from this report.
+          required: true
+        - label: I searched existing issues.
+          required: true

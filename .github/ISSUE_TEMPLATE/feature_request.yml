@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest a capability or workflow improvement.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cue prioritises features that work in a single-container, self-hosted deployment and keep participant privacy. Please describe the research workflow, not only the UI.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What research problem are you trying to solve?
+      placeholder: "I run five unmoderated tests a week and need to…"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: dependencies
+    attributes:
+      label: Would this require an external service?
+      options:
+        - "No — works locally / self-hosted"
+        - "Optional service with a local fallback"
+        - "Yes, a mandatory external service"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmations
+      options:
+        - label: I checked the roadmap and existing issues.
+          required: true

@@ -1,0 +1,25 @@
+Cue
+Copyright (C) 2026 Chandan Ritvik and Cue contributors
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License along
+with this program. If not, see <https://www.gnu.org/licenses/>.
+
+Cue bundles third-party open-source software. Its runtime and build
+dependencies are licensed under permissive licenses (MIT, ISC, BSD, Apache-2.0)
+and remain the property of their respective authors. A full dependency tree and
+license report can be generated with:
+
+    npm ls --all
+
+The project's own source is licensed exclusively under AGPL-3.0-or-later. The
+names UserTesting and Maze are trademarks of their respective owners; Cue is an
+independent project and is not affiliated with either.

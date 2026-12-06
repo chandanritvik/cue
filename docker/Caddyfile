@@ -1,0 +1,15 @@
+{$DOMAIN:localhost} {
+	encode zstd gzip
+
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	}
+
+	reverse_proxy cue:8080 {
+		# Recording chunks are small, but AI/transcription requests can be slow.
+		transport http {
+			read_timeout 300s
+		}
+	}
+}

@@ -1,0 +1,28 @@
+name: cue
+
+services:
+  cue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/chandanritvik/cue:latest
+    container_name: cue
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      BASE_URL: ${BASE_URL:-http://localhost:8080}
+      PORT: 8080
+      DATA_DIR: /data
+      SIGNUP_ENABLED: ${SIGNUP_ENABLED:-true}
+      MAX_RECORDING_MB: ${MAX_RECORDING_MB:-512}
+      RETENTION_DAYS: ${RETENTION_DAYS:-0}
+    volumes:
+      - cue-data:/data
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  cue-data:
+    name: cue-data
