@@ -3,7 +3,7 @@
 # Cue — single-image build. better-sqlite3 ships prebuilt binaries for
 # linux-x64/arm64 (glibc and musl), so no compiler toolchain is required.
 # ---------------------------------------------------------------------------
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
@@ -13,12 +13,12 @@ COPY . .
 RUN npm run build
 
 # Separate production dependency tree: guaranteed free of build tooling.
-FROM node:24-alpine AS prod-deps
+FROM node:25-alpine AS prod-deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund --ignore-scripts
 
-FROM node:24-alpine AS runtime
+FROM node:25-alpine AS runtime
 ENV NODE_ENV=production \
     PORT=8080 \
     DATA_DIR=/data \
