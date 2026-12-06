@@ -162,7 +162,7 @@ Participant browser                         Your server
 - Preview runs by the owner are excluded from analytics.
 - Metrics are computed on read from `participants`, `step_runs` and `events`; there is no separate analytics database.
 
-More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/API.md](docs/API.md) · [docs/DATA-MODEL.md](docs/DATA-MODEL.md).
+More detail: [docs/PROGRESS.md](docs/PROGRESS.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/API.md](docs/API.md) · [docs/DATA-MODEL.md](docs/DATA-MODEL.md).
 
 ## Privacy & security
 
@@ -177,7 +177,13 @@ Read [docs/PRIVACY.md](docs/PRIVACY.md) and [SECURITY.md](SECURITY.md). Please r
 
 ## Project status
 
-Cue is a functional **v0.1** MVP, built to be useful today and honest about its edges. Known limitations:
+Cue is a functional **v0.1** MVP, built to be useful today and honest about its edges. The full scoreboard — what works, what was verified, and what is left — is in **[docs/PROGRESS.md](docs/PROGRESS.md)**.
+
+Shipped: study builder, public links, consent-first screen/mic recording, interaction friction, review with notes, computed reports, public report links, optional local AI, accounts, Docker deployment, CI, and documentation.
+
+Still open: public GHCR package visibility (use `docker compose up -d --build` until then), optional email/password reset, team collaborators, and session pagination beyond 100 rows.
+
+Known limitations:
 
 - Screen capture requires a desktop Chromium/Firefox browser; mobile browsers limit it.
 - A resumed session starts a new recording; the previous incomplete file is replaced.
@@ -197,7 +203,7 @@ Cue is an independent project, not affiliated with UserTesting, Maze or any comm
 
 ## Contributing
 
-Issues and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and please keep the project dependency-light and privacy-preserving. Good first issues are labelled `good first issue`.
+Issues and pull requests are welcome. Start with [docs/PROGRESS.md](docs/PROGRESS.md) and [CONTRIBUTING.md](CONTRIBUTING.md), and please keep the project dependency-light and privacy-preserving. Good first issues are labelled `good first issue`.
 
 If Cue is useful, a star helps other researchers find it.
 
